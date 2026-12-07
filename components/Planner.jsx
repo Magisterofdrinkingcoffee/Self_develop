@@ -64,6 +64,15 @@ export default function Planner({ data, update }) {
         <div className="stat"><span className="muted small">Spent this week</span><strong>{data.settings.currency} {spent.toFixed(2)}</strong></div>
       </div>
 
+      <Card title="Plan for this week">
+        <NoteArea
+          rows={8}
+          value={data.plans?.[week]}
+          placeholder="Studies, projects, sport, money, people — everything you plan to get done this week…"
+          onChange={(v) => update((d) => { d.plans = d.plans || {}; d.plans[week] = v; })}
+        />
+      </Card>
+
       <Card title="Minimums this week">
         <div className="tablewrap">
           <table className="weekgrid">
